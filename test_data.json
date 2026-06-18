@@ -1,0 +1,15 @@
+{
+  "amount": 100,
+  "distance_from_home": 50,
+  "location_risk": 50,
+  "merchant_risk": 50,
+  "card_age": 100,
+  "attempts_today": 1,
+  "hour_of_day": 14,
+  "is_weekend": 0,
+  "time_since_last_transaction": 24,
+  "frequency_last_hour": 1,
+  "avg_amount_last_day": 50,
+  "merchant_type": 1,
+  "device_type": 0
+}

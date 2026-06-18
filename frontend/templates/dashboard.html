@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Dashboard - FraudShield</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-shield-fill-check text-warning"></i> FraudShield
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/dashboard"><i class="bi bi-graph-up"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/history"><i class="bi bi-clock-history"></i> History</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <h2 class="text-light mb-4"><i class="bi bi-speedometer2 text-primary"></i> Dashboard</h2>
+        
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card glass-card p-3">
+                    <p class="text-light-50 mb-1">Total Transactions</p>
+                    <h3 class="text-light" id="totalTransactions">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card glass-card p-3">
+                    <p class="text-light-50 mb-1">Fraud Detected</p>
+                    <h3 class="text-danger" id="fraudCount">0</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card glass-card p-3">
+                    <p class="text-light-50 mb-1">Avg Fraud Probability</p>
+                    <h3 class="text-warning" id="avgFraudProb">0%</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card glass-card p-3">
+                    <p class="text-light-50 mb-1">Model Precision</p>
+                    <h3 class="text-success">87%</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="glass-card p-4">
+                    <h5 class="text-light">Prediction Distribution</h5>
+                    <canvas id="distributionChart" height="250"></canvas>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-4">
+                    <h5 class="text-light">Recent Activity</h5>
+                    <div id="recentActivity">
+                        <p class="text-light-50">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

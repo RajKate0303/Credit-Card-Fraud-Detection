@@ -1,0 +1,31 @@
+,cv_mean,cv_std,val_precision,val_recall,val_f1,pipeline,training_time
+logistic_regression,0.19912186749319563,0.029986963767109076,0.18359375,0.6025641025641025,0.281437125748503,"Pipeline(steps=[('sampler', RandomUnderSampler(random_state=42)),
+                ('classifier',
+                 LogisticRegression(class_weight='balanced', max_iter=1000,
+                                    random_state=42))])",0.226016
+random_forest,0.23969679372118396,0.014818955753732597,0.19123505976095617,0.6153846153846154,0.2917933130699088,"Pipeline(steps=[('sampler', RandomUnderSampler(random_state=42)),
+                ('classifier',
+                 RandomForestClassifier(class_weight='balanced', n_jobs=-1,
+                                        random_state=42))])",2.274315
+xgboost,0.10192454722465176,0.006162519792809935,0.09874326750448834,0.7051282051282052,0.17322834645669294,"Pipeline(steps=[('sampler', RandomUnderSampler(random_state=42)),
+                ('classifier',
+                 XGBClassifier(base_score=None, booster=None, callbacks=None,
+                               colsample_bylevel=None, colsample_bynode=None,
+                               colsample_bytree=None,
+                               early_stopping_rounds=None,
+                               enable_categorical=False, eval_metric='logloss',
+                               feature_types=None, gamma=None, gpu_id=None,
+                               grow_policy=None, importance_type=None,
+                               interaction_constraints=None, learning_rate=None,
+                               max_bin=None, max_cat_threshold=None,
+                               max_cat_to_onehot=None, max_delta_step=None,
+                               max_depth=None, max_leaves=None,
+                               min_child_weight=None, missing=nan,
+                               monotone_constraints=None, n_estimators=100,
+                               n_jobs=None, num_parallel_tree=None,
+                               predictor=None, random_state=42, ...))])",1.599104
+lightgbm,0.15031382897390555,0.011889464417718315,0.15548780487804878,0.6538461538461539,0.25123152709359603,"Pipeline(steps=[('sampler', RandomUnderSampler(random_state=42)),
+                ('classifier',
+                 LGBMClassifier(class_weight='balanced', random_state=42))])",2.872196
+gradient_boosting,0.1784119114127801,0.020290192547937454,0.19066147859922178,0.6282051282051282,0.2925373134328358,"Pipeline(steps=[('sampler', RandomUnderSampler(random_state=42)),
+                ('classifier', GradientBoostingClassifier(random_state=42))])",11.726058
