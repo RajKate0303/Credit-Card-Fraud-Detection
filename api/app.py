@@ -1,4 +1,4 @@
-# api/app.py
+# api/app.py - Credit Card Fraud Detection
 import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -7,6 +7,10 @@ from flask import Flask, render_template
 from flask_cors import CORS
 from api.routes import register_routes
 import logging
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -29,6 +33,7 @@ def internal_error(error):
     return render_template('500.html'), 500
 
 if __name__ == '__main__':
-    logger.info("🚀 Starting Credit Card Fraud Detection API...")
-    logger.info("📍 Visit http://localhost:5000")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    port = int(os.environ.get('PORT', 5002))
+    logger.info(f"🚀 Starting Credit Card Fraud Detection API on port {port}...")
+    logger.info(f"📍 Visit http://localhost:{port}")
+    app.run(host='0.0.0.0', port=port, debug=False)
